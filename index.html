@@ -358,7 +358,7 @@
   .tag-workshop { background: rgba(34, 197, 94, .22);  color: #86efac; border: 1px solid rgba(34, 197, 94, .6); }
   .tag-hood     { background: rgba(239, 68, 68, .22);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .6); }
 
-  /* Партнёры: белые логотипы */
+  /* Партнёры */
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -371,11 +371,7 @@
     max-width: 100%;
     max-height: 90px;
     object-fit: contain;
-    filter: brightness(0) invert(1);
-    opacity: .85;
-    transition: opacity .2s;
   }
-  .partners-grid img:hover { opacity: 1; }
 
   .grid-3wide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .flip-card { perspective: 1400px; height: 340px; display: block; text-decoration: none; }
@@ -427,10 +423,11 @@
   .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
 
   /* Полезное: карусель */
-  .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); }
+  .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); cursor: grab; user-select: none; }
+  .carousel:active { cursor: grabbing; }
   .slides { display: flex; transition: transform .7s ease; }
   .slide { min-width: 100%; position: relative; aspect-ratio: 21 / 8; display: block; text-decoration: none; }
-  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .slide .slide-title {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -488,29 +485,15 @@
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
     
-    /* Трансляция на всю высоту экрана */
-    .stream-section { 
-      padding: 0 12px 50px; 
-      display: flex;
-    }
+    .stream-section { padding: 0 12px 50px; }
     .stream-block { 
       width: 100%; 
       padding: 14px; 
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
     }
     .stream-frame {
-      flex: 1;
       aspect-ratio: auto;
-      min-height: 0;
-      display: flex;
-    }
-    .stream-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      height: calc(100vh - 160px); /* Высота экрана минус отступы шапки и кнопок */
+      min-height: 400px;
     }
 
     .menu-nav { display: none; }
@@ -518,7 +501,6 @@
     .header-center { justify-content: center; }
     .header-right { display: none; }
     
-    /* Непрозрачное меню на мобильных */
     .menu-dropdown {
       background: #0f172a;
       border: 1px solid #334155;
@@ -555,7 +537,6 @@
     .org-text { padding: 22px; }
     .org-visual { min-height: 220px; }
     
-    /* Баннеры Полезное подстраиваются по ширине */
     .carousel { width: 100%; }
     .slide { aspect-ratio: auto; min-height: 0; }
     .slide img { height: auto; }
@@ -908,25 +889,25 @@
     <p class="section-sub">Организаторы и партнёры конференции</p>
 
     <div class="partners-grid">
-      <img src="abrau.svg" alt="Партнёр">
+      <img src="abrau.png" alt="Партнёр">
       <img src="adcons.png" alt="Партнёр">
-      <img src="bxb.svg" alt="Партнёр">
+      <img src="bxb.png" alt="Партнёр">
       <img src="dsib.png" alt="Партнёр">
-      <img src="giga.svg" alt="Партнёр">
-      <img src="kodb.svg" alt="Партнёр">
+      <img src="giga.png" alt="Партнёр">
+      <img src="kodb.png" alt="Партнёр">
       <img src="mates.png" alt="Партнёр">
-      <img src="md.svg" alt="Партнёр">
+      <img src="md.png" alt="Партнёр">
       <img src="mec.png" alt="Партнёр">
-      <img src="mosprom.svg" alt="Партнёр">
+      <img src="mosprom.png" alt="Партнёр">
       <img src="Organic.png" alt="Партнёр">
       <img src="pfb.png" alt="Партнёр">
-      <img src="pr.svg" alt="Партнёр">
+      <img src="pr.png" alt="Партнёр">
       <img src="rushow.png" alt="Партнёр">
-      <img src="rwb.svg" alt="Партнёр">
+      <img src="rwb.png" alt="Партнёр">
       <img src="softline.png" alt="Партнёр">
       <img src="splat.png" alt="Партнёр">
       <img src="sunrise.png" alt="Партнёр">
-      <img src="uzum.svg" alt="Партнёр">
+      <img src="uzum.png" alt="Партнёр">
       <img src="vk.png" alt="Партнёр">
     </div>
   </section>
@@ -981,7 +962,7 @@
     <h2 class="section-title">Полезное</h2>
     <p class="section-sub">Инструменты, которые уже доступны</p>
 
-    <div class="carousel">
+    <div class="carousel" id="carousel">
       <div class="slides" id="slides">
         <a class="slide" href="#">
           <img src="podbor.png" alt="Подбор">
@@ -1113,23 +1094,19 @@
 
   const streamFrameIds = {
     main:     "279u46",
-    workshop: "workshop_test_id", // <-- заменить на реальный ID
-    hood:     "hood_test_id"      // <-- заменить на реальный ID
+    workshop: "workshop_test_id",
+    hood:     "hood_test_id"
   };
 
   function setStream(key, btn) {
     document.querySelectorAll(".stream-iframe").forEach(frame => {
       frame.classList.remove("active-stream");
     });
-
     const activeFrameId = streamFrameIds[key];
     if (activeFrameId) {
       const activeFrame = document.getElementById(activeFrameId);
-      if (activeFrame) {
-        activeFrame.classList.add("active-stream");
-      }
+      if (activeFrame) activeFrame.classList.add("active-stream");
     }
-
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
@@ -1142,17 +1119,97 @@
     btn.classList.add("active");
   }
 
+  /* --- Карусель и свайпы --- */
   let currentSlide = 0;
   const totalSlides = 4;
+  const slidesContainer = document.getElementById("slides");
+  const carousel = document.getElementById("carousel");
 
   function goToSlide(i) {
     currentSlide = (i + totalSlides) % totalSlides;
-    document.getElementById("slides").style.transform = "translateX(-" + currentSlide * 100 + "%)";
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
     document.querySelectorAll(".dot").forEach((d, idx) =>
       d.classList.toggle("active", idx === currentSlide));
   }
 
-  setInterval(() => goToSlide(currentSlide + 1), 5000);
+  let autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+  function resetAutoSlide() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => goToSlide(currentSlide + 1), 5000);
+  }
+
+  let startX = 0;
+  let isDragging = false;
+
+  // Touch события
+  carousel.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+    clearInterval(autoSlide); // Пауза при свайпе
+  }, { passive: true });
+
+  carousel.addEventListener("touchmove", (e) => {
+    if (!isDragging) return;
+    const diff = e.touches[0].clientX - startX;
+    if (Math.abs(diff) > 10) {
+       // Можно добавить визуальную отдачу, но пока просто фиксируем жест
+    }
+  }, { passive: true });
+
+  carousel.addEventListener("touchend", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.changedTouches[0].clientX;
+    const diff = startX - endX;
+    if (diff > 50) { // Свайп влево
+      goToSlide(currentSlide + 1);
+    } else if (diff < -50) { // Свайп вправо
+      goToSlide(currentSlide - 1);
+    }
+    resetAutoSlide();
+  });
+
+  // Mouse события
+  carousel.addEventListener("mousedown", (e) => {
+    startX = e.clientX;
+    isDragging = true;
+    clearInterval(autoSlide);
+    e.preventDefault(); // Предотвращаем выделение текста
+  });
+
+  carousel.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+  });
+
+  carousel.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endX = e.clientX;
+    const diff = startX - endX;
+    if (diff > 50) {
+      goToSlide(currentSlide + 1);
+    } else if (diff < -50) {
+      goToSlide(currentSlide - 1);
+    }
+    resetAutoSlide();
+  });
+
+  carousel.addEventListener("mouseleave", () => {
+    if (isDragging) {
+      isDragging = false;
+      resetAutoSlide();
+    }
+  });
+
+  // Если пользователь начал тянуть ссылку, отменяем переход
+  carousel.querySelectorAll('.slide').forEach(slide => {
+    slide.addEventListener('click', (e) => {
+      if (Math.abs(startX - e.clientX) > 10) {
+        e.preventDefault();
+      }
+    });
+  });
 </script>
 
 </body>
