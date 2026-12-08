@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXPORT ONLINE'26 — Онлайн-конференция об экспорте</title>
+<style>
+  :root {
+    --blue:   #2563eb;
+    --red:    #ef4444;
+    --green:  #22c55e;
+    --white:  #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: #0b1020;
+  }
+
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(135deg, #0b1020, #123a6b, #1e6fb8, #38bdf8, #1e6fb8, #123a6b, #0b1020);
+    background-size: 400% 400%;
+    animation: bgShift 22s ease-in-out infinite;
+  }
+  @keyframes bgShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bg-arrow {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    max-width: 320px;
+    width: 24vw;
+    height: auto;
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35),
+                inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo img { height: 44px; display: block; }
+
+  .header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    text-align: right;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+    background: rgba(34, 197, 94, .15);
+    border: 1px solid rgba(34, 197, 94, .5);
+    color: var(--green);
+    white-space: nowrap;
+  }
+
+  .menu-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .menu-nav a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 600;
+    opacity: .85;
+    transition: background .2s, opacity .2s, color .2s;
+  }
+  .menu-nav a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
+
+  .menu-wrap { position: relative; display: none; }
+  .menu-toggle {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, .07);
+    color: var(--white);
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all .25s;
+  }
+  .menu-toggle:hover { background: rgba(255, 255, 255, .16); }
+  .menu-dropdown {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 10px);
+    min-width: 240px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    border-radius: 16px;
+    z-index: 200;
+  }
+  .menu-dropdown.open { display: flex; }
+  .menu-dropdown a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: .95rem;
+    opacity: .85;
+    transition: background .2s, opacity .2s;
+  }
+  .menu-dropdown a:hover { opacity: 1; color: var(--green); background: rgba(255, 255, 255, .08); }
+
+  .hero { text-align: center; padding: 70px 0 40px; }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .hero p { max-width: 640px; margin: 0 auto 32px; opacity: .85; font-size: 1.05rem; }
+
+  .countdown { display: flex; justify-content: center; margin-bottom: 48px; }
+  .countdown-block {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    border-radius: 24px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35),
+                inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+  .count-item { min-width: 92px; text-align: center; }
+  .count-item b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
+  .count-item small { opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-size: .7rem; }
+
+  .stream-section { padding: 0 20px 70px; display: flex; justify-content: center; }
+  .stream-block { padding: 28px; width: 66.666%; max-width: 1180px; }
+  .stream-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 18px;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .live::before {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 1.4s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .6); }
+    50%      { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+  }
+
+  .stream-frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid var(--glass-border);
+  }
+  
+  .stream-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* Стили для переключения фреймов */
+  .stream-iframe {
+    display: none !important;
+  }
+  .stream-iframe.active-stream {
+    display: block !important;
+  }
+
+  .stream-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    justify-content: center;
+  }
+  .s-btn {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, .07);
+    color: var(--white);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all .25s;
+  }
+  .s-btn:hover { background: rgba(255, 255, 255, .16); }
+  .s-btn.active { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 18px rgba(37, 99, 235, .55); }
+
+  section { padding: 70px 0; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: 8px; text-align: center; }
+  .section-sub { text-align: center; opacity: .75; margin-bottom: 40px; }
+
+  .filter-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+  .f-btn {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, .07);
+    color: var(--white);
+    font-family: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all .25s;
+  }
+  .f-btn:hover { background: rgba(255, 255, 255, .16); }
+  .f-btn.active { background: var(--green); border-color: var(--green); color: #06210f; box-shadow: 0 0 18px rgba(34, 197, 94, .5); }
+
+  .timeline { max-width: 820px; margin: 0 auto; }
+  .t-item { display: flex; gap: 20px; padding: 20px 24px; margin-bottom: 14px; align-items: flex-start; }
+  .t-item.hidden { display: none; }
+  .t-time { font-weight: 700; color: var(--green); min-width: 115px; font-variant-numeric: tabular-nums; }
+  .t-item h4 { margin-bottom: 4px; }
+  .t-item p { font-size: .92rem; opacity: .75; margin-bottom: 6px; }
+  .track-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag-main     { background: rgba(37, 99, 235, .25);  color: #93c5fd; border: 1px solid rgba(37, 99, 235, .6); }
+  .tag-workshop { background: rgba(34, 197, 94, .22);  color: #86efac; border: 1px solid rgba(34, 197, 94, .6); }
+  .tag-hood     { background: rgba(239, 68, 68, .22);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .6); }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px 24px;
+    align-items: center;
+    justify-items: center;
+    margin-top: 20px;
+  }
+  .partners-grid img {
+    max-width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+  }
+
+  .grid-3wide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .flip-card { perspective: 1400px; height: 340px; display: block; text-decoration: none; }
+  .flip-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform .7s cubic-bezier(.4, .2, .2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid var(--glass-border);
+  }
+  .flip-front img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .flip-front .banner-title {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 40px 20px 18px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    background: linear-gradient(transparent, rgba(5, 10, 25, .92) 65%);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .35),
+                inset 0 1px 0 rgba(255, 255, 255, .25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 26px;
+    text-align: center;
+  }
+  .flip-back h4 { margin-bottom: 12px; color: var(--white); }
+  .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
+
+  .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); }
+  .slides { display: flex; transition: transform .7s ease; }
+  .slide { min-width: 100%; position: relative; aspect-ratio: 21 / 8; display: block; text-decoration: none; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide .slide-title {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 44px 28px 20px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+    background: linear-gradient(transparent, rgba(5, 10, 25, .92) 65%);
+  }
+  .dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .dot.active { background: var(--green); box-shadow: 0 0 10px rgba(34, 197, 94, .7); }
+
+  .org-block { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: stretch; }
+  .org-text { padding: 34px; }
+  .org-text h3 { margin-bottom: 14px; font-size: 1.4rem; }
+  .org-text p { opacity: .88; margin-bottom: 12px; font-size: .97rem; }
+  .org-visual {
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(37, 99, 235, .35), transparent 60%),
+      radial-gradient(circle at 75% 80%, rgba(239, 68, 68, .3), transparent 60%),
+      radial-gradient(circle at 60% 40%, rgba(34, 197, 94, .28), transparent 55%),
+      rgba(255, 255, 255, .06);
+    min-height: 300px;
+  }
+  .org-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 24px;
+    display: block;
+  }
+
+  details { margin-bottom: 12px; padding: 18px 24px; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::before { content: "+ "; color: var(--blue); font-weight: 800; }
+  details[open] summary::before { content: "– "; }
+  details p { margin-top: 10px; opacity: .8; font-size: .95rem; }
+
+  footer { padding: 40px 0 50px; text-align: center; opacity: .7; font-size: .9rem; }
+
+  @media (max-width: 900px) {
+    .grid-3wide, .org-block { grid-template-columns: 1fr; }
+    .partners-grid { grid-template-columns: repeat(3, 1fr); }
+    .stream-block { width: 100%; }
+    .menu-nav { display: none; }
+    .menu-wrap { display: block; }
+    .header-center { justify-content: center; }
+  }
+  @media (max-width: 720px) {
+    .t-time { min-width: 80px; }
+    .flip-card { height: 300px; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+    .badge { font-size: .75rem; padding: 5px 12px; }
+    .header-right { display: none; }
+  }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<div class="bg"></div>
+<img class="bg-arrow" src="Arrow.png" alt="">
+
+<header class="glass">
+  <div class="header-left">
+    <div class="logo"><img src="EO'26-2.png" alt="EXPORT ONLINE'26"></div>
+  </div>
+
+  <div class="header-center">
+    <nav class="menu-nav">
+      <a href="#stream" target="_self">Трансляция</a>
+      <a href="#program" target="_self">Программа</a>
+      <a href="#partners" target="_self">Партнёры</a>
+      <a href="#interactives" target="_self">Интерактивы</a>
+      <a href="#useful" target="_self">Полезное</a>
+      <a href="#faq" target="_self">FAQ</a>
+    </nav>
+
+    <div class="menu-wrap">
+      <button class="menu-toggle" onclick="toggleMenu(event)">Меню ▾</button>
+      <div class="menu-dropdown glass" id="menuDropdown">
+        <a href="#stream" target="_self">Трансляция</a>
+        <a href="#program" target="_self">Программа</a>
+        <a href="#partners" target="_self">Партнёры</a>
+        <a href="#interactives" target="_self">Интерактивы</a>
+        <a href="#useful" target="_self">Полезное</a>
+        <a href="#faq" target="_self">FAQ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span class="badge">● Онлайн-трансляция · 10 декабря · 10:00 МСК</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <section class="hero">
+    <h1>EXPORT ONLINE'26</h1>
+    <p>Главная онлайн-конференция об экспорте. Дорогие участники! Эта страница — ваш личный доступ к трансляции.
+       Сохраните её в закладки и возвращайтесь в день конференции.</p>
+
+    <div class="countdown">
+      <div class="countdown-block">
+        <div class="count-item"><b id="cd-days">0</b><small>дней</small></div>
+        <div class="count-item"><b id="cd-hours">0</b><small>часов</small></div>
+        <div class="count-item"><b id="cd-mins">0</b><small>минут</small></div>
+        <div class="count-item"><b id="cd-secs">0</b><small>секунд</small></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<section id="stream" class="stream-section" style="padding-top:0;">
+  <div class="glass stream-block">
+    <div class="stream-head">
+      <span class="live">Прямая трансляция</span>
+    </div>
+    
+    <div class="stream-frame">
+      <script src="https://facecast.net/w/js/iframe.js"></script>
+
+      <!-- Главная сцена (ID: 279u46) -->
+      <iframe id="279u46"
+              class="stream-iframe active-stream"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
+
+      <!-- Практическая мастерская (ТЕСТ: используем тот же ID) -->
+      <iframe id="workshop_test_id"
+              class="stream-iframe"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
+
+      <!-- Под капотом (ТЕСТ: используем тот же ID) -->
+      <iframe id="hood_test_id"
+              class="stream-iframe"
+              onload="fc_load_iframe(this, 'dynamic_ar')"
+              style="border:none; position:absolute; inset:0; width:100%; height:100%;"
+              allow="autoplay; fullscreen"
+              allowfullscreen></iframe>
+    </div>
+
+    <div class="stream-btns">
+      <button class="s-btn active" onclick="setStream('main', this)">Главная сцена</button>
+      <button class="s-btn" onclick="setStream('workshop', this)">Практическая мастерская</button>
+      <button class="s-btn" onclick="setStream('hood', this)">Под капотом онлайн-экспорта</button>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <section id="program">
+    <h2 class="section-title">Программа</h2>
+    <p class="section-sub">Время указано по московскому часовому поясу (UTC+3)</p>
+
+    <div class="filter-btns">
+      <button class="f-btn active" onclick="filterProgram('all', this)">Все</button>
+      <button class="f-btn" onclick="filterProgram('main', this)">Главный зал</button>
+      <button class="f-btn" onclick="filterProgram('workshop', this)">Практическая мастерская</button>
+      <button class="f-btn" onclick="filterProgram('hood', this)">Под капотом онлайн-экспорта</button>
+    </div>
+
+    <div class="timeline">
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">10:00 – 11:00</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Экспорт без прекрас: истории российских компаний, которые уже продают онлайн за рубеж</h4>
+          <p>Вводная практическая сессия: с какими барьерами сталкиваются компании, как выбирают рынки, какие ошибки совершают и с чего начинают. Создаёт контекст для дальнейшей программы.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">11:00 – 11:20</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>ОТКРЫТИЕ КОНФЕРЕНЦИИ "Made in Russia: Export online"</h4>
+          <p>Экспорт не за горами. Он в онлайне.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">11:20 – 12:10</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>Как зарубежные покупатели узнают о новых брендах: разбор каналов продвижения</h4>
+          <p>Поисковая выдача, рекомендации, доверие к бренду и поведение покупателя. Логическое продолжение темы выбора рынка: как попасть в поле зрения аудитории.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="hood">
+        <div class="t-time">12:10 – 12:30</div>
+        <div>
+          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+          <h4>Тема от МСП</h4>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">12:10 – 12:30</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Экспортёр готов к старту: документы, требования и первые шаги</h4>
+          <p>Практический чек-лист подготовки к онлайн-экспорту: документы, требования к товару, описание, контент и организационные вопросы.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">12:30 – 13:40</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>Экспорт в онлайне: внутренняя кухня маркетплейсов</h4>
+          <p>Центральная стратегическая сессия. Как выбрать рынок и площадку, оценить требования к продавцу и товару, подготовить бренд и выйти к первой продаже. В начале — роль защиты интеллектуальной собственности и товарного знака; далее — особенности рынков и практические кейсы продавцов Китая, Индии, Юго-Восточной Азии и ОАЭ.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="hood">
+        <div class="t-time">13:40 – 14:30</div>
+        <div>
+          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+          <h4>Дебаты "Нейросети против маркетплейсов: за кем будущее онлайн-продаж?"</h4>
+          <p>Экспертные дебаты о том, как искусственный интеллект меняет электронную торговлю и привычные модели продаж. Станут ли ИИ-ассистенты и интеллектуальные агенты новым каналом поиска и покупки товаров, вытеснив маркетплейсы из прямого взаимодействия с покупателем, или маркетплейсы сохранят лидерство благодаря инфраструктуре, доверию, логистике и доступу к аудитории? Как изменится путь покупателя от поиска товара до оплаты заказа и что это означает для российских экспортёров, выходящих на зарубежные рынки? Эксперты отрасли представят разные точки зрения и обсудят, к каким изменениям бизнесу стоит готовиться.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">13:40 – 14:30</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Live commerce: как превратить онлайн-презентацию товара в продажу</h4>
+          <p>Прямые эфиры, демонстрация продукта, взаимодействие с аудиторией и механики покупки. Следующий шаг после привлечения внимания — конверсия в заказ.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">14:30 – 15:10</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>REC TALKS про развитие онлайн-торговли и инструменты господдержки</h4>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">15:10 – 15:30</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Введение в онлайн-экспорт</h4>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="hood">
+        <div class="t-time">15:10 – 15:30</div>
+        <div>
+          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+          <h4>Международные платежи: как получить деньги от зарубежного покупателя</h4>
+          <p>Платёжные сценарии, расчёты, валютные и операционные ограничения, вопросы выбора доступных инструментов.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">15:30 – 16:40</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>Высокотехнологичный экспорт: как российским инновациям находить покупателей онлайн</h4>
+          <p>Особенности вывода технологических продуктов и сложных решений на международные рынки: поиск целевой аудитории, цифровые каналы, партнёрства и масштабирование.</p>
+          <p>Модератор — Василий Зудин, директор по внешнеэкономической деятельности, Центр глобальной ИТ-кооперации</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">16:00 – 16:25</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Начинающему экспортёру</h4>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="workshop">
+        <div class="t-time">16:40 – 17:05</div>
+        <div>
+          <span class="track-tag tag-workshop">Практическая мастерская</span>
+          <h4>Работа на электронных площадках</h4>
+          <p>Особенности работы на площадке Alibaba.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="hood">
+        <div class="t-time">16:40 – 17:05</div>
+        <div>
+          <span class="track-tag tag-hood">Под капотом онлайн-экспорта</span>
+          <h4>Логистика международных онлайн-заказов: от склада до покупателя</h4>
+          <p>Доставка, сроки, стоимость, отслеживание и выбор логистической модели. Что важно предусмотреть до запуска продаж. Как выбрать способ отправки товара?</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">17:05 – 17:55</div>
+        <div>
+          <span class="track-tag tag-main">Главный зал</span>
+          <h4>Экспорт в соседние страны: Казахстан, Беларусь, Узбекистан (расширить до СНГ)</h4>
+          <p>Российские или локальные маркетплейсы: что выбрать для выхода в СНГ.</p>
+          <p>Сопоставление возможностей площадок и рынков, включая страны СНГ и Азии; выбор следующего рынка после первых успешных продаж. Финальный практический блок о масштабировании.</p>
+        </div>
+      </div>
+
+      <div class="glass t-item" data-track="main">
+        <div class="t-time">17:55 – 18:00</div>
+        <div>
+          <span class="track-tag tag-main">Заключение</span>
+          <h4>Заключение</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <h2 class="section-title">Партнёры</h2>
+    <p class="section-sub">Организаторы и партнёры конференции</p>
+
+    <div class="partners-grid">
+      <img src="abrau.png" alt="Партнёр">
+      <img src="adcons.png" alt="Партнёр">
+      <img src="bxb.png" alt="Партнёр">
+      <img src="dsib.png" alt="Партнёр">
+      <img src="giga.png" alt="Партнёр">
+      <img src="kodb.png" alt="Партнёр">
+      <img src="mates.png" alt="Партнёр">
+      <img src="md.png" alt="Партнёр">
+      <img src="mec.png" alt="Партнёр">
+      <img src="mosprom.png" alt="Партнёр">
+      <img src="Organic.png" alt="Партнёр">
+      <img src="pfb.png" alt="Партнёр">
+      <img src="pr.png" alt="Партнёр">
+      <img src="rushow.png" alt="Партнёр">
+      <img src="rwb.png" alt="Партнёр">
+      <img src="softline.png" alt="Партнёр">
+      <img src="splat.png" alt="Партнёр">
+      <img src="sunrise.png" alt="Партнёр">
+      <img src="uzum.png" alt="Партнёр">
+      <img src="vk.png" alt="Партнёр">
+    </div>
+  </section>
+
+  <section id="interactives">
+    <h2 class="section-title">Интерактивы</h2>
+    <p class="section-sub">Попробуйте наши интерактивы прямо во время конференции</p>
+
+    <div class="grid-3wide">
+      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 1 (Экспорт по лицу) в href ниже ====== -->
+      <a href="#" class="flip-card" title="Экспорт по лицу">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <img src="FaceExport.png" alt="Экспорт по лицу">
+            <div class="banner-title">Экспорт по лицу (открытка)</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>Экспорт по лицу</h4>
+            <p>Узнайте куда вам суждено экспортировать по фотографии вашего лица и заберите себе памятную открытку!</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 2 (Инструменты менеджера маркетплейсов) в href ниже ====== -->
+      <a href="#" class="flip-card" title="Инструменты менеджера маркетплейсов">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <img src="Tools.png" alt="Инструменты менеджера маркетплейсов">
+            <div class="banner-title">Инструменты менеджера маркетплейсов</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>Инструменты менеджера</h4>
+            <p>Протестируйте инструменты для облегчения вашей работы и поделитесь своим мнением, насколько это полезно для вас. Данная информация поможет нам в разработке новых практических продуктов.</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- ====== ВСТАВЬТЕ ССЫЛКУ 3 (Расскажи РЭЦ) в href ниже ====== -->
+      <a href="#" class="flip-card" title="Расскажи РЭЦ">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <img src="talk.png" alt="Расскажи РЭЦ">
+            <div class="banner-title">Расскажи РЭЦ</div>
+          </div>
+          <div class="flip-face flip-back">
+            <h4>Расскажи РЭЦ</h4>
+            <p>Поделитесь своими проблемами, болями и сложностями. Сотрудники РЭЦ изучат ваше сообщение и обязательно помогут вам, либо возьмут в работу задачи по упрощению экспорта.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="useful">
+    <h2 class="section-title">Полезное</h2>
+    <p class="section-sub">Инструменты, которые уже доступны</p>
+
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 1 (podbor.png) ====== -->
+        <a class="slide" href="#">
+          <img src="podbor.png" alt="Подбор">
+          <div class="slide-title">Подбор</div>
+        </a>
+        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 2 (natsmag.png) ====== -->
+        <a class="slide" href="#">
+          <img src="natsmag.png" alt="Национальный магазин">
+          <div class="slide-title">Национальный магазин</div>
+        </a>
+        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 3 (exportn.png) ====== -->
+        <a class="slide" href="#">
+          <img src="exportn.png" alt="Экспорт">
+          <div class="slide-title">Экспорт</div>
+        </a>
+        <!-- ====== ВСТАВЬТЕ ССЫЛКУ НА БАННЕР 4 (ripexport.png) ====== -->
+        <a class="slide" href="#">
+          <img src="ripexport.png" alt="RIP Export">
+          <div class="slide-title">RIP Export</div>
+        </a>
+      </div>
+    </div>
+    <div class="dots" id="dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+      <span class="dot" onclick="goToSlide(3)"></span>
+    </div>
+  </section>
+
+  <section id="organizer">
+    <h2 class="section-title">Об организаторе</h2>
+
+    <div class="org-block">
+      <div class="glass org-text">
+        <h3>Российский экспортный центр (РЭЦ)</h3>
+        <p>РЭЦ — институт развития, созданный в 2015 году по поручению Правительства Российской Федерации.
+           Его миссия — помогать российским компаниям выходить на внешние рынки и уверенно развивать экспортный бизнес.</p>
+        <p>РЭЦ предоставляет экспортёрам полный спектр поддержки: консультации и сопровождение,
+           образовательные программы Академии экспорта, финансовые инструменты и сервисы продвижения
+           российских товаров и услуг за рубежом.</p>
+        <p>На EXPORT ONLINE'26 команда РЭЦ собрала практиков цифрового экспорта, чтобы каждый участник
+           получил конкретные инструменты для первых или новых продаж за границу — в онлайн-формате,
+           доступном из любого региона страны.</p>
+      </div>
+      <div class="glass org-visual">
+        <img src="recpic.png" alt="Российский экспортный центр">
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="section-title">Частые вопросы</h2>
+    <p class="section-sub">Если не нашли ответ — напишите нам на почту в подвале страницы</p>
+    <div style="max-width:760px; margin:0 auto;">
+      <details class="glass">
+        <summary>Как переключаться между сценами?</summary>
+        <p>Под окном трансляции есть три кнопки: «Главная сцена», «Практическая мастерская» и
+           «Под капотом онлайн-экспорта». Нажимайте и смотрите нужный эфир — программа того же дня
+           продублирована фильтрами ниже.</p>
+      </details>
+      <details class="glass">
+        <summary>Я открыл сайт из приложения (Telegram, ВК) и эфир не запускается</summary>
+        <p>Встроенные браузеры приложений блокируют работу трансляций в iframe. В меню приложения
+           выберите «Открыть в браузере» (Chrome / Safari). Также на iPhone в настройках Safari может быть
+           включена блокировка межсайтового отслеживания — временно отключите её.</p>
+      </details>
+      <details class="glass">
+        <summary>Будет ли запись?</summary>
+        <p>Да, записи всех трёх сцен будут доступны участникам после конференции. Ссылку пришлём на почту.</p>
+      </details>
+      <details class="glass">
+        <summary>Трансляция не грузится, что делать?</summary>
+        <p>Проверьте стабильность интернет-соединения (рекомендуется от 10 Мбит/с), обновите страницу
+           и отключите VPN. Трансляция корректно работает в актуальных версиях Chrome, Edge, Safari и Firefox.</p>
+      </details>
+      <details class="glass">
+        <summary>Можно ли задавать вопросы спикерам?</summary>
+        <p>Да! Пишите вопросы в чат трансляции — модераторы передадут их спикерам во время дискуссионных сессий.
+           А в разделе «Интерактивы» можно поделиться обратной связью напрямую с командой РЭЦ.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    Организатор: АО «Российский экспортный центр» ·
+    <a href="mailto:seller@exportcenter.ru" style="color:var(--green);">seller@exportcenter.ru</a><br>
+    EXPORT ONLINE'26 · 10 декабря 2026 · Все права защищены
+  </div>
+</footer>
+
+<script>
+  const eventDate = new Date("2026-12-10T10:00:00+03:00");
+
+  function tick() {
+    const diff = eventDate - new Date();
+    if (diff <= 0) {
+      document.querySelector(".countdown-block").innerHTML =
+        '<b style="font-size:1.4rem;">Трансляция началась!</b>';
+      return;
+    }
+    const d = Math.floor(diff / 864e5),
+          h = Math.floor(diff / 36e5) % 24,
+          m = Math.floor(diff / 6e4) % 60,
+          s = Math.floor(diff / 1e3) % 60;
+    document.getElementById("cd-days").textContent  = d;
+    document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+    document.getElementById("cd-mins").textContent  = String(m).padStart(2, "0");
+    document.getElementById("cd-secs").textContent  = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  function toggleMenu(e) {
+    e.stopPropagation();
+    document.getElementById("menuDropdown").classList.toggle("open");
+  }
+  document.addEventListener("click", function(e) {
+    const wrap = document.querySelector(".menu-wrap");
+    if (wrap && !wrap.contains(e.target)) {
+      document.getElementById("menuDropdown").classList.remove("open");
+    }
+  });
+  document.querySelectorAll("#menuDropdown a").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("menuDropdown").classList.remove("open");
+    });
+  });
+
+  /* --- Переключение эфиров --- */
+  // Сопоставляем ключи кнопок с ID наших фреймов
+  const streamFrameIds = {
+    main:     "279u46",
+    workshop: "workshop_test_id", // <-- при получении нового ID заменить здесь
+    hood:     "hood_test_id"      // <-- при получении нового ID заменить здесь
+  };
+
+  function setStream(key, btn) {
+    // 1. Скрываем все фреймы
+    document.querySelectorAll(".stream-iframe").forEach(frame => {
+      frame.classList.remove("active-stream");
+    });
+
+    // 2. Показываем нужный
+    const activeFrameId = streamFrameIds[key];
+    if (activeFrameId) {
+      const activeFrame = document.getElementById(activeFrameId);
+      if (activeFrame) {
+        activeFrame.classList.add("active-stream");
+      }
+    }
+
+    // 3. Переключаем активную кнопку
+    document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function filterProgram(track, btn) {
+    document.querySelectorAll(".t-item").forEach(item => {
+      item.classList.toggle("hidden", track !== "all" && item.dataset.track !== track);
+    });
+    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  let currentSlide = 0;
+  const totalSlides = 4;
+
+  function goToSlide(i) {
+    currentSlide = (i + totalSlides) % totalSlides;
+    document.getElementById("slides").style.transform = "translateX(-" + currentSlide * 100 + "%)";
+    document.querySelectorAll(".dot").forEach((d, idx) =>
+      d.classList.toggle("active", idx === currentSlide));
+  }
+
+  setInterval(() => goToSlide(currentSlide + 1), 5000);
+</script>
+
+</body>
+</html>
