@@ -48,6 +48,9 @@
     width: 24vw;
     height: auto;
   }
+  @media (max-width: 720px) {
+    .bg-arrow { width: 38vw; max-width: 180px; opacity: .7; }
+  }
 
   .glass {
     background: var(--glass-bg);
@@ -232,7 +235,6 @@
     background: #000;
     border: 1px solid var(--glass-border);
   }
-  
   .stream-frame iframe {
     position: absolute;
     inset: 0;
@@ -241,7 +243,6 @@
     border: 0;
   }
 
-  /* Стили для переключения фреймов */
   .stream-iframe {
     display: none !important;
   }
@@ -430,20 +431,54 @@
 
   footer { padding: 40px 0 50px; text-align: center; opacity: .7; font-size: .9rem; }
 
+  /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ====== */
   @media (max-width: 900px) {
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
-    .stream-block { width: 100%; }
+    .stream-block { width: 100%; padding: 18px; }
+    .stream-section { padding: 0 12px 50px; }
     .menu-nav { display: none; }
     .menu-wrap { display: block; }
     .header-center { justify-content: center; }
-  }
-  @media (max-width: 720px) {
-    .t-time { min-width: 80px; }
-    .flip-card { height: 300px; }
-    .partners-grid { grid-template-columns: repeat(2, 1fr); }
-    .badge { font-size: .75rem; padding: 5px 12px; }
     .header-right { display: none; }
+  }
+
+  @media (max-width: 720px) {
+    header { padding: 8px 12px; }
+    .logo img { height: 36px; }
+    .container { padding: 0 14px; }
+    .hero { padding: 44px 0 24px; }
+    .hero p { font-size: .95rem; margin-bottom: 24px; }
+    .countdown-block { padding: 12px 10px; gap: 8px; border-radius: 20px; width: 100%; }
+    .count-item { min-width: 0; flex: 1; }
+    .count-item b { font-size: 1.5rem; }
+    .count-item small { font-size: .6rem; }
+    section { padding: 50px 0; }
+    .section-sub { margin-bottom: 28px; }
+    .t-item { flex-direction: column; gap: 8px; padding: 16px 18px; }
+    .t-time { min-width: 0; }
+    .flip-card { height: 300px; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 16px; }
+    .partners-grid img { max-height: 64px; }
+    .badge { font-size: .7rem; padding: 4px 10px; }
+    .stream-btns { gap: 6px; }
+    .s-btn { padding: 8px 14px; font-size: .8rem; }
+    .filter-btns { gap: 6px; }
+    .f-btn { padding: 7px 14px; font-size: .78rem; }
+    .org-text { padding: 22px; }
+    .org-visual { min-height: 220px; }
+    .slide { aspect-ratio: 4 / 3; }
+    .slide .slide-title { font-size: 1rem; padding: 28px 18px 14px; }
+    .stream-frame { aspect-ratio: auto; height: 68vh; min-height: 380px; max-height: 620px; }
+  }
+
+  @media (max-width: 420px) {
+    .hero h1 { font-size: 1.9rem; }
+    .count-item b { font-size: 1.25rem; }
+    .count-item small { font-size: .55rem; }
+    .logo img { height: 30px; }
+    .stream-btns { flex-direction: column; align-items: stretch; }
+    .s-btn { width: 100%; }
   }
 </style>
 <base target="_blank">
@@ -514,7 +549,7 @@
     <div class="stream-frame">
       <script src="https://facecast.net/w/js/iframe.js"></script>
 
-      <!-- Главная сцена (ID: 279u46) -->
+      <!-- Главная сцена -->
       <iframe id="279u46"
               class="stream-iframe active-stream"
               onload="fc_load_iframe(this, 'dynamic_ar')"
@@ -928,21 +963,17 @@
     });
   });
 
-  /* --- Переключение эфиров --- */
-  // Сопоставляем ключи кнопок с ID наших фреймов
   const streamFrameIds = {
     main:     "279u46",
-    workshop: "workshop_test_id", // <-- при получении нового ID заменить здесь
-    hood:     "hood_test_id"      // <-- при получении нового ID заменить здесь
+    workshop: "workshop_test_id", // <-- заменить на реальный ID
+    hood:     "hood_test_id"      // <-- заменить на реальный ID
   };
 
   function setStream(key, btn) {
-    // 1. Скрываем все фреймы
     document.querySelectorAll(".stream-iframe").forEach(frame => {
       frame.classList.remove("active-stream");
     });
 
-    // 2. Показываем нужный
     const activeFrameId = streamFrameIds[key];
     if (activeFrameId) {
       const activeFrame = document.getElementById(activeFrameId);
@@ -951,7 +982,6 @@
       }
     }
 
-    // 3. Переключаем активную кнопку
     document.querySelectorAll(".s-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }
