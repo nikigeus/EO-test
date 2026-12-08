@@ -358,6 +358,7 @@
   .tag-workshop { background: rgba(34, 197, 94, .22);  color: #86efac; border: 1px solid rgba(34, 197, 94, .6); }
   .tag-hood     { background: rgba(239, 68, 68, .22);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .6); }
 
+  /* Партнёры: белые логотипы */
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -370,7 +371,11 @@
     max-width: 100%;
     max-height: 90px;
     object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: .85;
+    transition: opacity .2s;
   }
+  .partners-grid img:hover { opacity: 1; }
 
   .grid-3wide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .flip-card { perspective: 1400px; height: 340px; display: block; text-decoration: none; }
@@ -421,6 +426,7 @@
   .flip-back h4 { margin-bottom: 12px; color: var(--white); }
   .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
 
+  /* Полезное: карусель */
   .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); }
   .slides { display: flex; transition: transform .7s ease; }
   .slide { min-width: 100%; position: relative; aspect-ratio: 21 / 8; display: block; text-decoration: none; }
@@ -481,12 +487,49 @@
   @media (max-width: 900px) {
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
-    .stream-block { width: 100%; padding: 18px; }
-    .stream-section { padding: 0 12px 50px; }
+    
+    /* Трансляция на всю высоту экрана */
+    .stream-section { 
+      padding: 0 12px 50px; 
+      display: flex;
+    }
+    .stream-block { 
+      width: 100%; 
+      padding: 14px; 
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    .stream-frame {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 0;
+      display: flex;
+    }
+    .stream-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
     .menu-nav { display: none; }
     .menu-wrap { display: block; }
     .header-center { justify-content: center; }
     .header-right { display: none; }
+    
+    /* Непрозрачное меню на мобильных */
+    .menu-dropdown {
+      background: #0f172a;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+    .menu-dropdown a {
+      color: #ffffff;
+      opacity: 1;
+      font-size: 1rem;
+    }
+    .menu-dropdown a:hover { background: rgba(255, 255, 255, 0.1); color: var(--green); }
   }
 
   @media (max-width: 720px) {
@@ -511,9 +554,12 @@
     .f-btn { padding: 7px 14px; font-size: .78rem; }
     .org-text { padding: 22px; }
     .org-visual { min-height: 220px; }
-    .slide { aspect-ratio: 4 / 3; }
-    .slide .slide-title { font-size: 1rem; padding: 28px 18px 14px; }
-    .stream-frame { aspect-ratio: auto; height: 68vh; min-height: 380px; max-height: 620px; }
+    
+    /* Баннеры Полезное подстраиваются по ширине */
+    .carousel { width: 100%; }
+    .slide { aspect-ratio: auto; min-height: 0; }
+    .slide img { height: auto; }
+    .slide .slide-title { font-size: 1rem; padding: 24px 18px 14px; }
   }
 
   @media (max-width: 420px) {
