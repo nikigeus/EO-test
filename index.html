@@ -4,6 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EXPORT ONLINE'26 — Онлайн-конференция об экспорте</title>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114971046', 'ym');
+
+    ym(114971046, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114971046" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
 <style>
   :root {
     --blue:   #2563eb;
@@ -21,14 +36,14 @@
     color: var(--white);
     line-height: 1.6;
     overflow-x: hidden;
-    background: #0b1020;
+    background: #001A7B;
   }
 
   .bg {
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: linear-gradient(135deg, #0b1020, #123a6b, #1e6fb8, #38bdf8, #1e6fb8, #123a6b, #0b1020);
+    background: linear-gradient(135deg, #001A7B, #0079F6, #001A7B);
     background-size: 400% 400%;
     animation: bgShift 22s ease-in-out infinite;
   }
@@ -69,14 +84,15 @@
     top: 0;
     z-index: 100;
     width: 100%;
-    padding: 10px 180px;
+    padding: 10px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    background: #015598;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
   .header-left {
     display: flex;
@@ -134,8 +150,8 @@
   .menu-toggle {
     padding: 10px 22px;
     border-radius: 999px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, .1);
     color: var(--white);
     font-family: inherit;
     font-size: .95rem;
@@ -144,7 +160,7 @@
     backdrop-filter: blur(10px);
     transition: all .25s;
   }
-  .menu-toggle:hover { background: rgba(255, 255, 255, .16); }
+  .menu-toggle:hover { background: rgba(255, 255, 255, .2); }
   .menu-dropdown {
     position: absolute;
     left: 50%;
@@ -185,9 +201,10 @@
   .countdown-block {
     display: flex;
     justify-content: center;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
     flex-wrap: wrap;
-    padding: 16px 22px;
+    padding: 16px 26px;
     border-radius: 24px;
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
@@ -196,36 +213,22 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, .35),
                 inset 0 1px 0 rgba(255, 255, 255, .25);
   }
-  .count-item { min-width: 92px; text-align: center; }
-  .count-item b { display: block; font-size: 2rem; font-variant-numeric: tabular-nums; }
-  .count-item small { opacity: .7; text-transform: uppercase; letter-spacing: 1px; font-size: .7rem; }
+  .count-item {
+    font-size: 2.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    min-width: auto;
+  }
+  .count-sep {
+    font-size: 2.4rem;
+    font-weight: 700;
+    opacity: .7;
+  }
+  .countdown-block.hidden { display: none; }
 
   .stream-section { padding: 0 20px 70px; display: flex; justify-content: center; }
   .stream-block { padding: 28px; width: 66.666%; max-width: 1180px; }
-  .stream-head {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 18px;
-  }
-  .live {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    color: var(--red);
-  }
-  .live::before {
-    content: "";
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--red);
-    animation: pulse 1.4s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, .6); }
-    50%      { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
-  }
 
   .stream-frame {
     position: relative;
@@ -358,7 +361,6 @@
   .tag-workshop { background: rgba(34, 197, 94, .22);  color: #86efac; border: 1px solid rgba(34, 197, 94, .6); }
   .tag-hood     { background: rgba(239, 68, 68, .22);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, .6); }
 
-  /* Партнёры */
   .partners-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -422,7 +424,6 @@
   .flip-back h4 { margin-bottom: 12px; color: var(--white); }
   .flip-back p { font-size: .92rem; color: var(--white); opacity: .9; }
 
-  /* Полезное: карусель */
   .carousel { position: relative; max-width: 900px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--glass-border); cursor: grab; user-select: none; }
   .carousel:active { cursor: grabbing; }
   .slides { display: flex; transition: transform .7s ease; }
@@ -480,7 +481,6 @@
 
   footer { padding: 40px 0 50px; text-align: center; opacity: .7; font-size: .9rem; }
 
-  /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ====== */
   @media (max-width: 900px) {
     .grid-3wide, .org-block { grid-template-columns: 1fr; }
     .partners-grid { grid-template-columns: repeat(3, 1fr); }
@@ -492,7 +492,7 @@
     }
     .stream-frame {
       aspect-ratio: auto;
-      height: calc(100vh - 160px); /* Высота экрана минус отступы шапки и кнопок */
+      height: calc(100vh - 160px);
       min-height: 400px;
     }
 
@@ -520,10 +520,8 @@
     .container { padding: 0 14px; }
     .hero { padding: 44px 0 24px; }
     .hero p { font-size: .95rem; margin-bottom: 24px; }
-    .countdown-block { padding: 12px 10px; gap: 8px; border-radius: 20px; width: 100%; }
-    .count-item { min-width: 0; flex: 1; }
-    .count-item b { font-size: 1.5rem; }
-    .count-item small { font-size: .6rem; }
+    .countdown-block { padding: 12px 16px; gap: 6px; border-radius: 20px; }
+    .count-item, .count-sep { font-size: 1.8rem; }
     section { padding: 50px 0; }
     .section-sub { margin-bottom: 28px; }
     .flip-card { height: 300px; }
@@ -545,8 +543,7 @@
 
   @media (max-width: 420px) {
     .hero h1 { font-size: 1.9rem; }
-    .count-item b { font-size: 1.25rem; }
-    .count-item small { font-size: .55rem; }
+    .count-item, .count-sep { font-size: 1.5rem; }
     .logo img { height: 30px; }
     .stream-btns { flex-direction: column; align-items: stretch; }
     .s-btn { width: 100%; }
@@ -559,9 +556,9 @@
 <div class="bg"></div>
 <img class="bg-arrow" src="Arrow.png" alt="">
 
-<header class="glass">
+<header>
   <div class="header-left">
-    <div class="logo"><img src="EO'26-1.png" alt="EXPORT ONLINE'26"></div>
+    <div class="logo"><img src="EO'26-2.png" alt="EXPORT ONLINE'26"></div>
   </div>
 
   <div class="header-center">
@@ -599,12 +596,13 @@
     <p>Главная онлайн-конференция об экспорте. Дорогие участники! Эта страница — ваш личный доступ к трансляции.
        Сохраните её в закладки и возвращайтесь в день конференции.</p>
 
-    <div class="countdown">
-      <div class="countdown-block">
-        <div class="count-item"><b id="cd-days">0</b><small>дней</small></div>
-        <div class="count-item"><b id="cd-hours">0</b><small>часов</small></div>
-        <div class="count-item"><b id="cd-mins">0</b><small>минут</small></div>
-        <div class="count-item"><b id="cd-secs">0</b><small>секунд</small></div>
+    <div class="countdown" id="countdownSection">
+      <div class="countdown-block" id="countdownBlock">
+        <span class="count-item" id="cd-hours">00</span>
+        <span class="count-sep">:</span>
+        <span class="count-item" id="cd-mins">00</span>
+        <span class="count-sep">:</span>
+        <span class="count-item" id="cd-secs">00</span>
       </div>
     </div>
   </section>
@@ -613,10 +611,6 @@
 
 <section id="stream" class="stream-section" style="padding-top:0;">
   <div class="glass stream-block">
-    <div class="stream-head">
-      <span class="live">Прямая трансляция</span>
-    </div>
-    
     <div class="stream-frame">
       <script src="https://facecast.net/w/js/iframe.js"></script>
 
@@ -1055,27 +1049,37 @@
 </footer>
 
 <script>
+  /* --- Таймер --- */
   const eventDate = new Date("2026-12-10T10:00:00+03:00");
 
   function tick() {
     const diff = eventDate - new Date();
+    const countdownSection = document.getElementById("countdownSection");
+    
     if (diff <= 0) {
-      document.querySelector(".countdown-block").innerHTML =
-        '<b style="font-size:1.4rem;">Трансляция началась!</b>';
+      countdownSection.style.display = "none";
       return;
     }
-    const d = Math.floor(diff / 864e5),
-          h = Math.floor(diff / 36e5) % 24,
-          m = Math.floor(diff / 6e4) % 60,
-          s = Math.floor(diff / 1e3) % 60;
-    document.getElementById("cd-days").textContent  = d;
-    document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
-    document.getElementById("cd-mins").textContent  = String(m).padStart(2, "0");
-    document.getElementById("cd-secs").textContent  = String(s).padStart(2, "0");
+    
+    // Рассчитываем часы, минуты, секунды (без дней)
+    const totalHours = Math.floor(diff / 36e5);
+    const h = totalHours % 24; // Только часы в текущем дне? Нет, лучше показывать общее количество часов
+    // На самом деле, если дней много, в формате ЧЧ:ММ:СС часы будут большими.
+    // Обычно в таких таймерах показывают общее количество часов, если дней не показываем.
+    // Но если дней много (например, 365), это будет 8760 часов. Вполне ок.
+    
+    const hours = Math.floor(diff / 36e5);
+    const m = Math.floor(diff / 6e4) % 60;
+    const s = Math.floor(diff / 1e3) % 60;
+    
+    document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cd-mins").textContent = String(m).padStart(2, "0");
+    document.getElementById("cd-secs").textContent = String(s).padStart(2, "0");
   }
   tick();
   setInterval(tick, 1000);
 
+  /* --- Меню --- */
   function toggleMenu(e) {
     e.stopPropagation();
     document.getElementById("menuDropdown").classList.toggle("open");
@@ -1092,6 +1096,7 @@
     });
   });
 
+  /* --- Трансляции --- */
   const streamFrameIds = {
     main:     "279u46",
     workshop: "workshop_test_id",
@@ -1111,6 +1116,7 @@
     btn.classList.add("active");
   }
 
+  /* --- Фильтр программы --- */
   function filterProgram(track, btn) {
     document.querySelectorAll(".t-item").forEach(item => {
       item.classList.toggle("hidden", track !== "all" && item.dataset.track !== track);
